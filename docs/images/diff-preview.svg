@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 0 960 320">
+  <rect width="960" height="320" rx="14" fill="#0b0f17" stroke="#1f2937"/>
+  <text x="28" y="38" font-family="ui-sans-serif,system-ui" font-size="16" font-weight="700" fill="#e5e7eb">Snapshot Diff: firmware_v1.map → firmware_v2.map</text>
+  <text x="932" y="38" text-anchor="end" font-family="ui-monospace,Menlo,monospace" font-size="13" font-weight="700" fill="#fda4af">+10.4 KiB (+3.42%)</text>
+
+  <!-- Regressions -->
+  <rect x="28" y="58" width="442" height="234" rx="10" fill="#111827" stroke="#1f2937"/>
+  <text x="46" y="86" font-family="ui-sans-serif,system-ui" font-size="13" font-weight="700" fill="#fda4af">Top Regressions</text>
+  <g font-family="ui-monospace,Menlo,monospace" font-size="12">
+    <rect x="46" y="102" width="406" height="34" rx="7" fill="#172033"/>
+    <text x="58" y="123" fill="#e5e7eb">tls_chacha20_poly1305</text>
+    <text x="440" y="123" text-anchor="end" fill="#fda4af">+14.5 KiB</text>
+
+    <rect x="46" y="146" width="406" height="34" rx="7" fill="#172033"/>
+    <text x="58" y="167" fill="#e5e7eb">tls_root_ca_bundle</text>
+    <text x="440" y="167" text-anchor="end" fill="#fda4af">+4.0 KiB</text>
+
+    <rect x="46" y="190" width="406" height="34" rx="7" fill="#172033"/>
+    <text x="58" y="211" fill="#e5e7eb">lwip_pbuf_pool</text>
+    <text x="440" y="211" text-anchor="end" fill="#fda4af">+4.0 KiB</text>
+
+    <rect x="46" y="234" width="406" height="34" rx="7" fill="#172033"/>
+    <text x="58" y="255" fill="#e5e7eb">tls_handshake_client</text>
+    <text x="440" y="255" text-anchor="end" fill="#fda4af">+3.0 KiB</text>
+  </g>
+
+  <!-- Savings -->
+  <rect x="490" y="58" width="442" height="234" rx="10" fill="#111827" stroke="#1f2937"/>
+  <text x="508" y="86" font-family="ui-sans-serif,system-ui" font-size="13" font-weight="700" fill="#6ee7b7">Top Savings</text>
+  <g font-family="ui-monospace,Menlo,monospace" font-size="12">
+    <rect x="508" y="102" width="406" height="34" rx="7" fill="#172033"/>
+    <text x="520" y="123" fill="#e5e7eb">dsp::BiquadFilter&lt;double&gt;::process</text>
+    <text x="902" y="123" text-anchor="end" fill="#6ee7b7">-11.0 KiB</text>
+
+    <rect x="508" y="146" width="406" height="34" rx="7" fill="#172033"/>
+    <text x="520" y="167" fill="#e5e7eb">dsp_twiddle_f64</text>
+    <text x="902" y="167" text-anchor="end" fill="#6ee7b7">-10.0 KiB</text>
+
+    <rect x="508" y="190" width="406" height="34" rx="7" fill="#172033"/>
+    <text x="520" y="211" fill="#e5e7eb">dsp::Fft&lt;float&gt;::compute</text>
+    <text x="902" y="211" text-anchor="end" fill="#6ee7b7">-512 B</text>
+  </g>
+</svg>

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, macos-latest ]
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build & run unit tests
+        run: make all test
+
+      - name: Smoke test CLI analyze & diff
+        run: |
+          ./build/maplens analyze samples/firmware_v1.map --top 10
+          ./build/maplens analyze samples/game_engine_arm64.map --format json > /dev/null
+          ./build/maplens diff samples/firmware_v1.map samples/firmware_v2.map --format markdown

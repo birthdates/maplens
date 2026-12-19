@@ -1,0 +1,31 @@
+# Path: build/engine_arm64
+# Arch: arm64
+# Object files:
+[  0] linker synthesized
+[  1] build/main.o
+[  2] librender.a(metal_backend.o)
+[  3] librender.a(shader_cache.o)
+[  4] libphysics.a(bvh.o)
+[  5] libaudio.a(mixer.o)
+[  6] libecs.a(world.o)
+# Sections:
+# Address       Size        Segment     Section
+0x100001000     0x00024000  __TEXT      __text
+0x100025000     0x00006000  __TEXT      __const
+0x10002b000     0x00002000  __DATA      __data
+0x10002d000     0x0000c000  __DATA      __bss
+# Symbols:
+# Address       Size        File  Name
+0x100001000     0x00000900  [  1] _main
+0x100001900     0x00006400  [  2] __ZN6render12MetalBackend11draw_framesEv
+0x100007d00     0x00003800  [  3] __ZN6render11ShaderCache7compileEPKc
+0x10000b500     0x00004c00  [  4] __ZN7physics7BvhTreeIfE7rebuildEv
+0x100010100     0x00004200  [  4] __ZN7physics7BvhTreeIdE7rebuildEv
+0x100014300     0x00002f00  [  5] __ZN5audio5Mixer3mixEPffm
+0x100017200     0x00001e00  [  6] __ZN3ecs5World4tickEf
+0x100019000     0x00001c00  [  6] __ZN3ecs5World8dispatchEv
+0x100025000     0x00004000  [  2] __ZN6render16kDefaultBrdfLutE
+0x100029000     0x00002000  [  3] __ZN6render17kShaderPreludeStrE
+0x10002b000     0x00002000  [  1] _g_engine_config
+0x10002d000     0x00008000  [  4] _g_physics_arena
+0x100035000     0x00004000  [  5] _g_audio_ring_buffer

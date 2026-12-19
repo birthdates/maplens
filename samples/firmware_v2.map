@@ -1,0 +1,64 @@
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x00080000         xr
+RAM              0x20000000         0x00020000         xrw
+
+Linker script and memory map
+
+.isr_vector     0x08000000    0x00000200
+ .isr_vector.g_pfnVectors 0x08000000 0x00000200 build/startup_stm32f4.o
+
+.text           0x08000200    0x0003c000
+ .text._ZN3app10Controller4stepEf
+                0x08000200    0x00002100 build/controller.o
+ .text._ZN3app10Controller4initEv
+                0x08002300    0x00000c20 build/controller.o
+ .text._ZN3dsp12BiquadFilterIfE7processEPKfPfm
+                0x08002f20    0x00002400 libdsp.a(biquad.o)
+ .text._ZN3dsp3FftIfE7computeEPfS1_m
+                0x08005320    0x00003600 libdsp.a(fft.o)
+ .text._ZN3dsp3FftIdE7computeEPdS1_m
+                0x08008920    0x00004200 libdsp.a(fft.o)
+ .text._ZNSt6vectorIfSaIfEE9push_backERKf
+                0x0800cb20    0x00000980 libstdc++.a(vector.o)
+ .text._ZNSt6vectorIdSaIdEE9push_backERKd
+                0x0800d4a0    0x00000a40 libstdc++.a(vector.o)
+ .text._ZNSt6vectorIiSaIiEE9push_backERKi
+                0x0800dee0    0x00000860 libstdc++.a(vector.o)
+ .text._ZNSt6vectorIhSaIhEE9push_backERKh
+                0x0800e740    0x00000620 libstdc++.a(vector.o)
+ .text.tls_handshake_client 0x0800ed60 0x00007400 libmbedtls.a(ssl_cli.o)
+ .text.tls_parse_certificate 0x08016160 0x00004900 libmbedtls.a(x509_crt.o)
+ .text.tls_aes_gcm_crypt 0x0801aa60 0x00003200 libmbedtls.a(gcm.o)
+ .text.tls_sha256_process 0x0801dc60 0x00001c00 libmbedtls.a(sha256.o)
+ .text.tls_chacha20_poly1305 0x0801f860 0x00003a00 libmbedtls.a(chachapoly.o)
+ .text.hal_spi_dma_transfer 0x08023260 0x00001480 libhal.a(spi.o)
+ .text.hal_uart_irq_handler 0x080246e0 0x00000f40 libhal.a(uart.o)
+ .text.hal_i2c_master_tx 0x08025620 0x00001120 libhal.a(i2c.o)
+ .text.lwip_tcp_input 0x08026740 0x00005900 liblwip.a(tcp_in.o)
+ .text.lwip_ip4_route 0x0802c040 0x00001e00 liblwip.a(ip4.o)
+ .text._ZN4json6ParserIfE5parseEPKc
+                0x0802de40    0x00002c00 libjson.a(parser.o)
+ .text._ZN4json6ParserIiE5parseEPKc
+                0x08030a40    0x00002100 libjson.a(parser.o)
+ .text._ZN3log6Logger4emitEPKcS2_
+                0x08032b40    0x00001300 build/logger.o
+ .text.main 0x08033e40 0x00000840 build/main.o
+
+.rodata         0x0803c200    0x00009c00
+ .rodata.tls_root_ca_bundle 0x0803c200 0x00005800 libmbedtls.a(certs.o)
+ .rodata.dsp_twiddle_f32 0x08041a00 0x00002000 libdsp.a(fft_tables.o)
+ .rodata.dsp_twiddle_f64 0x08043a00 0x00001800 libdsp.a(fft_tables.o)
+ .rodata.log_format_strings 0x08045200 0x00000c00 build/logger.o
+
+.data           0x20000000    0x00001c00
+ .data.app_calibration_lut 0x20000000 0x00001000 build/controller.o
+ .data.lwip_default_netif 0x20001000 0x00000800 liblwip.a(netif.o)
+ .data.hal_clock_config 0x20001800 0x00000400 libhal.a(clock.o)
+
+.bss            0x20001c00    0x0000f000
+ .bss.lwip_pbuf_pool 0x20001c00 0x00007000 liblwip.a(pbuf.o)
+ .bss.dsp_fft_scratch 0x20008c00 0x00004000 libdsp.a(fft.o)
+ .bss.hal_uart_rx_ring 0x2000cc00 0x00002000 libhal.a(uart.o)
+ .bss.app_telemetry_queue 0x2000ec00 0x00002000 build/controller.o

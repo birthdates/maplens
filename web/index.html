@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>maplens — Linker Map &amp; Binary Bloat Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">M</div>
+      <div>
+        <h1>maplens</h1>
+        <p class="subtitle">C++20 Linker Map &amp; Binary Bloat Analyzer</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="segmented" role="tablist">
+        <button id="tab-inspect" class="seg-btn active" data-view="inspect">Inspect</button>
+        <button id="tab-diff" class="seg-btn" data-view="diff">Diff</button>
+      </div>
+      <select id="sample-select" aria-label="Sample map"></select>
+      <label class="upload-btn" for="file-input">Upload .map</label>
+      <input id="file-input" type="file" accept=".map,.txt" hidden />
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Inspect View -->
+    <section id="view-inspect">
+      <div class="kpi-grid">
+        <div class="card kpi">
+          <span class="kpi-label">Total Binary Size</span>
+          <strong id="kpi-total" class="kpi-value">—</strong>
+          <span id="kpi-format" class="kpi-meta">—</span>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">Flash (code + rodata + data)</span>
+          <strong id="kpi-flash" class="kpi-value accent-indigo">—</strong>
+          <span class="kpi-meta">Non-volatile footprint</span>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">RAM (data + bss)</span>
+          <strong id="kpi-ram" class="kpi-value accent-emerald">—</strong>
+          <span class="kpi-meta">Static memory usage</span>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">Symbols / Templates</span>
+          <strong id="kpi-symbols" class="kpi-value accent-amber">—</strong>
+          <span id="kpi-templates" class="kpi-meta">—</span>
+        </div>
+      </div>
+
+      <div id="regions-panel" class="card panel hidden">
+        <div class="panel-head">
+          <h2>Memory Region Budgets</h2>
+          <span class="badge">Linker Script</span>
+        </div>
+        <div id="regions-list" class="regions-list"></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card panel">
+          <div class="panel-head">
+            <h2>Size Breakdown</h2>
+            <div class="pill-group">
+              <button class="pill active" data-group="by_library">Libraries</button>
+              <button class="pill" data-group="by_namespace">Namespaces</button>
+              <button class="pill" data-group="by_object">Objects</button>
+            </div>
+          </div>
+          <div id="breakdown-bars" class="bar-list"></div>
+        </div>
+
+        <div class="card panel">
+          <div class="panel-head">
+            <h2>Section Distribution</h2>
+            <span class="badge">Categorized</span>
+          </div>
+          <div id="section-bars" class="bar-list"></div>
+          <div class="divider"></div>
+          <h3 class="subhead">Template Bloat Clusters</h3>
+          <div id="template-list" class="template-list"></div>
+        </div>
+      </div>
+
+      <div class="card panel">
+        <div class="panel-head">
+          <h2>Top Symbols</h2>
+          <div class="table-tools">
+            <input id="symbol-search" type="search" placeholder="Search demangled symbol, library, section…" />
+            <select id="category-filter">
+              <option value="all">All categories</option>
+              <option value="code">code</option>
+              <option value="rodata">rodata</option>
+              <option value="data">data</option>
+              <option value="bss">bss</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Symbol (Demangled)</th>
+                <th>Section</th>
+                <th>Library</th>
+                <th class="num">Size</th>
+                <th class="bar-col">Share</th>
+              </tr>
+            </thead>
+            <tbody id="symbols-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diff View -->
+    <section id="view-diff" class="hidden">
+      <div class="card panel diff-controls">
+        <div class="diff-pick">
+          <label for="diff-base">Baseline</label>
+          <select id="diff-base"></select>
+        </div>
+        <span class="arrow">→</span>
+        <div class="diff-pick">
+          <label for="diff-cand">Candidate</label>
+          <select id="diff-cand"></select>
+        </div>
+        <button id="run-diff-btn" class="primary-btn">Compare Snapshots</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card kpi">
+          <span class="kpi-label">Total Delta</span>
+          <strong id="diff-total" class="kpi-value">—</strong>
+          <span id="diff-pct" class="kpi-meta">—</span>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">Flash Delta</span>
+          <strong id="diff-flash" class="kpi-value">—</strong>
+          <span class="kpi-meta">code + rodata + data</span>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">RAM Delta</span>
+          <strong id="diff-ram" class="kpi-value">—</strong>
+          <span class="kpi-meta">data + bss</span>
+        </div>
+        <div class="card kpi">
+          <span class="kpi-label">Symbol Changes</span>
+          <strong id="diff-counts" class="kpi-value">—</strong>
+          <span class="kpi-meta">added / removed / changed</span>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card panel">
+          <div class="panel-head">
+            <h2>Top Regressions</h2>
+            <span class="badge bad">Growth</span>
+          </div>
+          <div id="diff-regressions" class="diff-list"></div>
+        </div>
+        <div class="card panel">
+          <div class="panel-head">
+            <h2>Top Savings</h2>
+            <span class="badge good">Reduction</span>
+          </div>
+          <div id="diff-savings" class="diff-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>maplens · Pure C++20 Linker Map Engine · GPL-3.0</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
